@@ -32,6 +32,15 @@ body.bilingual .section-head h2 .arabic-translation,body.bilingual .chapter-inde
 @media(max-width:420px){.event-track{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.event strong{font-size:14px}}
 
 @media(min-width:801px) and (max-width:1100px){.chapter-index{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{gap:3vw;padding-left:4vw;padding-right:4vw}.hero-art{height:clamp(340px,43vw,440px)}.chapter{grid-template-columns:42px minmax(200px,.9fr) minmax(250px,1.1fr);gap:20px}.photo{aspect-ratio:4/3}.timeline{padding-left:4vw;padding-right:4vw}}@media(max-width:800px){.topbar{height:62px;padding:0 22px}.chapter-index{padding:8px 22px 48px;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.index-card{padding:6px;gap:8px}.index-title{font-size:12px}.chapter-index-label{padding:0 22px 14px}.topmeta{gap:12px;font-size:8px}.hero{grid-template-columns:1fr;padding:68px 22px 45px;gap:32px;min-height:auto}.hero-art{height:340px;max-width:550px;width:100%;margin:auto}.hero-frame{inset:8px 12px}.stamp{right:0;width:82px;height:82px;font-size:8px}h1{font-size:clamp(64px,17vw,100px)}.section-head{padding:22px}.intro{padding:55px 22px 30px;grid-template-columns:1fr;gap:20px}.timeline{padding:20px 22px 65px}.chapter{grid-template-columns:36px 1fr;gap:14px;padding:28px 0}.chapter-no{grid-row:1 / span 2}.chapter-copy{grid-column:2}.photo{grid-column:2;aspect-ratio:16/10;height:auto;margin-top:8px}.quote-band{padding:65px 24px}.sources{padding:55px 22px;grid-template-columns:1fr;gap:28px}footer{padding:22px;gap:15px;flex-wrap:wrap}}@media(max-width:420px){.chapter-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.index-thumb{aspect-ratio:16/9}.index-title{min-height:0}.topmeta a{display:none}.hero{padding-top:52px}.hero-art{height:280px}.hero-frame{inset:8px 8px 8px 18px;padding:8px}.hero-actions{gap:14px;flex-wrap:wrap}.scrollhint{font-size:9px}.chapter{grid-template-columns:28px minmax(0,1fr);gap:10px}.photo{aspect-ratio:4/3}.photo-tag{font-size:8px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Editorial mixed-language typography: English labels, Arabic narrative */
+.mixed-arabic-copy{direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif;letter-spacing:0;unicode-bidi:plaintext}
+.hero-copy>p.mixed-arabic-copy,.intro p.mixed-arabic-copy{line-height:2;font-size:15px}
+.chapter-copy p.mixed-arabic-copy{line-height:2;font-size:14px;max-width:500px}
+.quote-band blockquote.mixed-arabic-copy{line-height:1.65}
+.source-note p.mixed-arabic-copy{line-height:2;font-size:13px}
+.language-switch-label{direction:ltr}
+
 </style>
 </head>
 <body>
@@ -65,81 +74,60 @@ body.bilingual .section-head h2 .arabic-translation,body.bilingual .chapter-inde
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="close" id="close">CLOSE ×</button><img id="lightboxImage" alt=""></div>
 <script>
 
-/* MATUDI language switch */
+/* MATUDI language modes: editorial Arabic + English, or English only */
 const languageSwitch=document.getElementById('languageSwitch');
 const languageSwitchLabel=document.getElementById('languageSwitchLabel');
-const bilingualCopy=[
-['.topmeta a',['السجل التاريخي','المصادر']],
-['.hero-copy .kicker',['سلسلة التاريخ البصري · 01 / 07']],
-['.hero-copy h1',['الحرب العالمية الثانية.']],
-['.hero-copy>p',['أيلول 1939. عُبر أحد الحدود، وفُعّلت التحالفات، ودخلت أوروبا صراعاً سيعيد تشكيل العالم الحديث. هذا هو الفصل الافتتاحي من الحرب العالمية الثانية.']],
-['.hero-actions .primary',['استكشف الأرشيف']],
-['.hero-actions .scrollhint',['7 لوحات · تسلسل تاريخي واحد']],
-['.stamp',['سجل تاريخي<br>1939']],
-['main>.section-head h2',['01 — الحملة الافتتاحية']],
-['main>.section-head .mono',['بولندا · أيلول 1939']],
-['.intro h2',['سبعة مشاهد.<br>منعطف واحد.']],
-['.intro p',['لم يكن غزو بولندا نزاعاً حدودياً معزولاً؛ فقد سبقه التوسع الألماني والأزمات الدبلوماسية واتفاق مولوتوف–ريبنتروب. خلال أسابيع، هاجمت ألمانيا بولندا من الغرب والشمال والجنوب، ثم دخل الاتحاد السوفيتي من الشرق. وكشفت الحملة حجم الحرب وسرعتها.']],
-['.chapter-index-label strong',['استكشف اللوحات السبع']],
-['.chapter-index-label>span',['اختر فصلاً · 1939']],
-['.archive-tools .mono',['فهرس الأرشيف / ابحث عن فصل']],
-['#archive-search-title',['ابحث في التسلسل التاريخي.']],
-['.archive-search label',['بحث']],
-['#searchStatus',['7 فصول · ابحث في العناوين والتواريخ والنصوص']],
-['.event-track .event strong',['اتفاق مولوتوف–ريبنتروب','بداية الغزو','إعلان الحرب','الغزو السوفيتي','استسلام وارسو','الاحتلال','استمرار المقاومة']],
-['.event-track .event small',['الاتفاق على البروتوكول السري','الهجوم الألماني على بولندا','بريطانيا وفرنسا','الهجوم على شرق بولندا','المعاهدة الألمانية السوفيتية','فرض التقسيم الإقليمي','واصلت القوات البولندية القتال']],
-['.chapter-copy .date',['الطريق إلى الحرب · 1939','1 أيلول 1939 · 04:45','1–6 أيلول 1939','3 أيلول 1939','17 أيلول 1939','أواخر أيلول 1939','ما بعد الحملة · 1939']],
-['.chapter-copy h3',['أوروبا على حافة الحرب','بداية الغزو','تقدم الحرب الخاطفة','بريطانيا وفرنسا تعلنان الحرب','فتح الجبهة الشرقية','تقسيم بولندا','حرب لم تنتهِ سريعاً']],
-['.chapter-copy p',['بعد ضم النمسا وتفكيك تشيكوسلوفاكيا، وجّهت ألمانيا النازية أنظارها نحو بولندا. وتضمّن اتفاق مولوتوف–ريبنتروب، الموقّع في 23 آب 1939، بروتوكولاً سرياً لتقسيم مناطق النفوذ في أوروبا الشرقية.','هاجمت القوات الألمانية بولندا من اتجاهات متعددة. وفتحت البارجة الألمانية شليسفيغ هولشتاين النار على الحامية البولندية في ويستربلاته، بينما قصفت القوات الجوية الألمانية أهدافاً في أنحاء البلاد.','استغلت القوات الألمانية المدرعة والآلية السرعة والتنسيق والدعم الجوي لاختراق الدفاعات البولندية. وارتبط مصطلح الحرب الخاطفة لاحقاً بهذا النمط من القتال السريع، رغم أنه لم يكن عقيدة عسكرية ألمانية رسمية.','بعد أن رفضت ألمانيا الانسحاب من بولندا، أعلنت بريطانيا وفرنسا الحرب. وحوّل إعلانهما الغزو إلى حرب أوروبية، رغم محدودية المساندة العسكرية الفورية لبولندا.','غزا الاتحاد السوفيتي شرق بولندا، مستنداً إلى ادعاء انهيار الدولة البولندية. وجاءت الخطوة عقب البروتوكول السري لاتفاق مولوتوف–ريبنتروب، لتجد القوات البولندية نفسها أمام قوتين مهاجمتين.','استسلمت وارسو في 28 أيلول. وبموجب معاهدة الحدود والصداقة الألمانية السوفيتية الموقعة في اليوم نفسه، عدّلت القوتان مناطق سيطرتهما وقسمتا الأراضي البولندية بينهما.','لم يؤدِّ الهزيمة العسكرية لبولندا إلى إنهاء المقاومة. فقد واصلت الحكومة في المنفى والقوات المسلحة البولندية القتال إلى جانب الحلفاء. وكان الغزو بداية ست سنوات من الحرب والاحتلال.']],
-['.photo-tag',['اللوحة 01 / السياق','اللوحة 02 / 1 أيلول 1939','اللوحة 03 / التقدم','اللوحة 04 / 3 أيلول 1939','اللوحة 05 / 17 أيلول 1939','اللوحة 06 / الاحتلال','اللوحة 07 / ما بعد الحملة']],
-['.quote-band>.mono',['السجل التاريخي']],
-['.quote-band blockquote',['حملة بدأت في بولندا وأعادت تشكيل مسار القرن العشرين.']],
-['.quote-band>p',['ملاحظة تحريرية · أرشيف MATUDI · 1939']],
-['.sources>div:first-child .mono',['ملاحظات البحث']],
-['.sources h2',['التاريخ يحتاج<br>إلى مصادر موثوقة.']],
-['.source-notes-head .mono:first-child',['المعيار التحريري']],
-['#source-notes-title',['كيف نوثّق هذا الأرشيف؟']],
-['.source-notes-head>span',['ملاحظات المصادر · المجلد 01']],
-['.source-note .source-type',['مرجع مؤسسي تاريخي','مرجع موسوعي','تفسير تاريخي متحفي','توثيق دبلوماسي']],
-['.source-note h3',['متحف ذكرى الهولوكوست الأمريكي','موسوعة بريتانيكا','متاحف الحرب الإمبراطورية','وزارة الخارجية الأمريكية']],
-['.source-note p',['عرض تاريخي مؤسسي للحرب في أوروبا وسياق العدوان النازي. يُستخدم مرجعاً عاماً، وليس دليلاً مستقلاً على كل صورة.','تسلسل زمني وسياق عام للحرب العالمية الثانية. ينبغي مطابقة الادعاءات الفردية مع القسم ذي الصلة.','سياق حول اندلاع الحرب والأحداث التي أدخلت بريطانيا وفرنسا في الصراع.','مرجع حول اتفاق مولوتوف–ريبنتروب وسياقه الدبلوماسي. ويُعد البروتوكول السري أساسياً لفهم تقسيم مناطق النفوذ.']],
-['.source-note a',['فتح المرجع ↗','فتح المرجع ↗','فتح المرجع ↗','فتح المرجع ↗']],
-['footer span',['© MATUDI · مشروع تاريخي مستقل','صُمّم كأرشيف رقمي','المجلد 01 — 1939']],
-['#close',['إغلاق ×']]
+const mixedArabicCopy=[
+ ['.hero-copy>p','أيلول 1939. عُبر أحد الحدود، وفُعّلت التحالفات، ودخلت أوروبا صراعاً سيعيد تشكيل العالم الحديث. هذا هو الفصل الافتتاحي من الحرب العالمية الثانية.'],
+ ['.intro p','لم يكن غزو بولندا نزاعاً حدودياً معزولاً؛ فقد سبقه التوسع الألماني والأزمات الدبلوماسية واتفاق مولوتوف–ريبنتروب. خلال أسابيع، هاجمت ألمانيا بولندا من الغرب والشمال والجنوب، ثم دخل الاتحاد السوفيتي من الشرق. وكشفت الحملة حجم الحرب وسرعتها.'],
+ ['#plate-01 .chapter-copy p','بعد ضم النمسا وتفكيك تشيكوسلوفاكيا، وجّهت ألمانيا النازية أنظارها نحو بولندا. وتضمّن اتفاق مولوتوف–ريبنتروب، الموقّع في 23 آب 1939، بروتوكولاً سرياً لتقسيم مناطق النفوذ في أوروبا الشرقية.'],
+ ['#plate-02 .chapter-copy p','في الأول من أيلول 1939، بدأت القوات الألمانية غزو بولندا من عدة اتجاهات. وفتحت البارجة الألمانية شليسفيغ هولشتاين النار على الحامية البولندية في ويستربلاته، بالتزامن مع هجمات جوية على أهداف في أنحاء البلاد.'],
+ ['#plate-03 .chapter-copy p','استخدمت القوات الألمانية المدرعة والآلية السرعة والتنسيق والدعم الجوي لاختراق الدفاعات البولندية. وارتبط مصطلح Blitzkrieg، أو «الحرب الخاطفة»، لاحقاً بهذا النمط من القتال السريع، رغم أنه لم يكن عقيدة عسكرية ألمانية رسمية.'],
+ ['#plate-04 .chapter-copy p','بعد أن رفضت ألمانيا الانسحاب من بولندا، أعلنت بريطانيا وفرنسا الحرب في 3 أيلول. حوّل هذا الإعلان الغزو إلى حرب أوروبية، لكن المساندة العسكرية المباشرة لبولندا بقيت محدودة في الأسابيع الأولى.'],
+ ['#plate-05 .chapter-copy p','في 17 أيلول 1939، دخل الجيش السوفيتي شرق بولندا، مستنداً إلى ادعاء انهيار الدولة البولندية. وجاءت الخطوة ضمن تفاهمات مناطق النفوذ السرية في اتفاق Molotov–Ribbentrop، لتجد القوات البولندية نفسها أمام قوتين مهاجمتين.'],
+ ['#plate-06 .chapter-copy p','استسلمت وارسو في 28 أيلول. وبموجب معاهدة الحدود والصداقة الألمانية السوفيتية الموقعة في اليوم نفسه، عدّلت القوتان مناطق سيطرتهما وقسمتا الأراضي البولندية بينهما.'],
+ ['#plate-07 .chapter-copy p','لم يؤدِّ سقوط بولندا عسكرياً إلى نهاية المقاومة. فقد واصلت الحكومة البولندية في المنفى والقوات المسلحة البولندية القتال إلى جانب الحلفاء. وكان الغزو بداية ست سنوات من الحرب العالمية والاحتلال.'],
+ ['.quote-band blockquote','حملة بدأت في بولندا، لكنها غيّرت مسار القرن العشرين بأكمله.'],
+ ['.source-note:nth-child(1) p','عرض تاريخي مؤسسي للحرب في أوروبا وسياق العدوان النازي. يُستخدم مرجعاً عاماً، وليس دليلاً مستقلاً على صحة كل صورة.'],
+ ['.source-note:nth-child(2) p','مرجع موسوعي للتسلسل الزمني والسياق العام للحرب العالمية الثانية. ينبغي مطابقة الادعاءات التاريخية مع الأقسام ذات الصلة.'],
+ ['.source-note:nth-child(3) p','سياق تاريخي حول اندلاع الحرب والأحداث التي أدخلت بريطانيا وفرنسا في الصراع.'],
+ ['.source-note:nth-child(4) p','مرجع حول اتفاق Molotov–Ribbentrop وسياقه الدبلوماسي. ويُعد البروتوكول السري أساسياً لفهم تقسيم مناطق النفوذ في أوروبا الشرقية.']
 ];
 function applyLanguageMode(mode){
- const bilingual=mode==='bilingual';
- document.body.classList.toggle('bilingual',bilingual);
- document.body.classList.toggle('english-only',!bilingual);
- bilingualCopy.forEach(([selector,translations])=>{
-  const nodes=[...document.querySelectorAll(selector)];
-  nodes.forEach((node,index)=>{
-   let translation=node.querySelector(':scope > .arabic-translation');
-   if(!translation){translation=document.createElement('span');translation.className='arabic-translation';node.appendChild(translation);}
-   translation.innerHTML=translations[index]||translations[translations.length-1]||'';
+ const mixed=mode==='mixed';
+ mixedArabicCopy.forEach(([selector,arabic])=>{
+  document.querySelectorAll(selector).forEach(node=>{
+   if(!node.dataset.englishText)node.dataset.englishText=node.textContent;
+   node.textContent=mixed?arabic:node.dataset.englishText;
+   node.classList.toggle('mixed-arabic-copy',mixed);
   });
  });
- languageSwitchLabel.textContent=bilingual?'عربي + EN':'ENGLISH';
- languageSwitch.title=bilingual?'العربية + English':'English only';
- languageSwitch.setAttribute('aria-label',bilingual?'Switch to English only':'Switch to Arabic and English');
- languageSwitch.setAttribute('aria-pressed',String(bilingual));
- document.documentElement.lang=bilingual?'en':'en';
+ document.body.classList.toggle('bilingual',mixed);
+ document.body.classList.toggle('english-only',!mixed);
+ languageSwitchLabel.textContent=mixed?'عربي + EN':'ENGLISH';
+ languageSwitch.title=mixed?'Mixed Arabic + English':'English only';
+ languageSwitch.setAttribute('aria-label',mixed?'Switch to English only':'Switch to mixed Arabic and English');
+ languageSwitch.setAttribute('aria-pressed',String(mixed));
+ document.documentElement.lang='en';
  document.documentElement.dir='ltr';
- const placeholder=bilingual?'ابحث: الغزو، وارسو، أيلول…':'Try: invasion, Warsaw, September…';
- document.getElementById('chapterSearch').placeholder=placeholder;
+ document.getElementById('chapterSearch').placeholder=mixed?'ابحث في الفصول والتواريخ…':'Try: invasion, Warsaw, September…';
  const status=document.getElementById('searchStatus');
- if(!document.getElementById('chapterSearch').value)status.textContent=bilingual?'7 فصول · ابحث في العناوين والتواريخ والنصوص':'7 CHAPTERS · SEARCH TITLES, DATES AND TEXT';
+ if(!document.getElementById('chapterSearch').value)status.textContent=mixed?'7 فصول · ابحث في العناوين والتواريخ والنصوص':'7 CHAPTERS · SEARCH TITLES, DATES AND TEXT';
  try{localStorage.setItem('matudi-archive-language',mode)}catch(e){}
 }
-let languageMode='bilingual';try{languageMode=localStorage.getItem('matudi-archive-language')||'bilingual'}catch(e){}
+let languageMode='mixed';
+try{languageMode=localStorage.getItem('matudi-archive-language')==='english'?'english':'mixed'}catch(e){}
 applyLanguageMode(languageMode);
-languageSwitch.addEventListener('click',()=>{languageMode=languageMode==='bilingual'?'english':'bilingual';applyLanguageMode(languageMode)});
+languageSwitch.addEventListener('click',()=>{
+ languageMode=languageMode==='mixed'?'english':'mixed';
+ applyLanguageMode(languageMode);
+});
 
 const photos=[...document.querySelectorAll('.photo')];
 let lastPhoto=null;function openPhoto(card){const img=card.querySelector('img');if(!img.naturalWidth)return;lastPhoto=card;const box=document.getElementById('lightbox'),large=document.getElementById('lightboxImage');large.src=img.src;large.alt=img.alt;box.classList.add('open');document.body.style.overflow='hidden';document.getElementById('close').focus();}photos.forEach(card=>{const img=card.querySelector('img');const mark=()=>card.classList.add('loaded');if(img.complete&&img.naturalWidth)mark();img.addEventListener('load',mark);img.addEventListener('error',()=>card.classList.remove('loaded'));card.addEventListener('click',()=>openPhoto(card));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(card);}});});
 const box=document.getElementById('lightbox');function closeBox(){box.classList.remove('open');document.body.style.overflow='';if(lastPhoto)lastPhoto.focus();}document.getElementById('close').addEventListener('click',closeBox);box.addEventListener('click',e=>{if(e.target===box)closeBox()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBox()});
 
-const searchInput=document.getElementById('chapterSearch');const searchStatus=document.getElementById('searchStatus');const chapterCards=[...document.querySelectorAll('.chapter')];const indexCards=[...document.querySelectorAll('.index-card')];const noResults=document.createElement('p');noResults.className='no-results';noResults.textContent='NO MATCHES — TRY ANOTHER TERM';document.querySelector('.timeline').prepend(noResults);function filterArchive(){const q=searchInput.value.trim().toLocaleLowerCase();let count=0;chapterCards.forEach((chapter,i)=>{const haystack=(chapter.innerText+' '+chapter.id).toLocaleLowerCase();const match=!q||haystack.includes(q);chapter.hidden=!match;indexCards[i].hidden=!match;if(match)count++;});noResults.classList.toggle('show',count===0);searchStatus.textContent=q?(count+' OF 7 CHAPTERS MATCH · CLEAR SEARCH TO RESET'):'7 CHAPTERS · SEARCH TITLES, DATES AND TEXT';}searchInput.addEventListener('input',filterArchive);searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchInput.value='';filterArchive();searchInput.blur();}});
+const searchInput=document.getElementById('chapterSearch');const searchStatus=document.getElementById('searchStatus');const chapterCards=[...document.querySelectorAll('.chapter')];const indexCards=[...document.querySelectorAll('.index-card')];const noResults=document.createElement('p');noResults.className='no-results';noResults.textContent='NO MATCHES — TRY ANOTHER TERM';document.querySelector('.timeline').prepend(noResults);function filterArchive(){const q=searchInput.value.trim().toLocaleLowerCase();let count=0;chapterCards.forEach((chapter,i)=>{const haystack=(chapter.innerText+' '+chapter.id).toLocaleLowerCase();const match=!q||haystack.includes(q);chapter.hidden=!match;indexCards[i].hidden=!match;if(match)count++;});noResults.classList.toggle('show',count===0);searchStatus.textContent=q?(languageMode==='mixed'?(count+' من 7 فصول تطابق البحث · امسح البحث لإعادة العرض'):(count+' OF 7 CHAPTERS MATCH · CLEAR SEARCH TO RESET')):(languageMode==='mixed'?'7 فصول · ابحث في العناوين والتواريخ والنصوص':'7 CHAPTERS · SEARCH TITLES, DATES AND TEXT');}searchInput.addEventListener('input',filterArchive);searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchInput.value='';filterArchive();searchInput.blur();}});
 window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%';},{passive:true});document.querySelectorAll('.index-card').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.index-card').forEach(item=>item.removeAttribute('aria-current'));link.setAttribute('aria-current','location');}));
 </script>
 </body></html>
